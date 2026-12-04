@@ -1,9 +1,17 @@
-const { mysqlTable, int, varchar } = require("drizzle-orm/mysql-core");
+const {
+  mysqlTable,
+  int,
+  varchar,
+  text,
+  boolean,
+} = require("drizzle-orm/mysql-core");
 
-const users = mysqlTable("users", {
+const games = mysqlTable("games", {
   id: int("id").primaryKey().autoincrement(),
-  name: varchar("name", { length: 255 }),
-  email: varchar("email", { length: 255 }).notNull().unique(),
+  title: varchar("title", { length: 255 }).notNull(),
+  category: varchar("category", { length: 255 }).notNull(),
+  image: text("image").notNull(),
+  isAvailable: boolean("is_available").notNull().default(true),
 });
 
-module.exports = { users };
+module.exports = { games };
